@@ -1,0 +1,44 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    ifstream Image_Read("images/input.ppm");
+    ofstream Image_write("images/output/input_out.ppm");
+
+    if (!Image_Read.is_open() || !Image_write.is_open()) {
+        cout << "Erro ao abrir os arquivos!" << endl;
+        return 1;
+    }
+
+    // Cabeçalho da imagem
+    string type;
+    int width, height, RGBMax;
+
+    Image_Read >> type >> width >> height >> RGBMax;
+
+    // Escrevendo o cabeçalho na nova imagem
+    Image_write << type << endl;
+    Image_write << width << " " << height << endl;
+    Image_write << RGBMax << endl;
+
+    // Leitura e cópia dos pixels
+    string red, green, blue;
+
+    cout << "Reading Image: " << type << " " << width << "x" << height << " RGBMax=" << RGBMax << endl;
+
+    while (Image_Read >> red >> green >> blue) {
+        // Copia para o arquivo de saída
+        Image_write << red << " " << green << " " << blue << endl;
+    }
+
+    // Fechar os arquivos
+    Image_Read.close();
+    Image_write.close();
+
+    cout << "Imagem copiada com sucesso!" << endl;
+
+    return 0;
+}
